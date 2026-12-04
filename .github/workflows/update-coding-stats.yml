@@ -1,0 +1,63 @@
+name: Update coding statistics
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-coding-stats
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref_name == github.event.repository.default_branch && github.ref_type == 'branch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - name: Refresh the static cache
+        run: node scripts/fetch-coding-stats.mjs
+      - name: Commit and push a changed cache
+        id: cache
+        shell: bash
+        run: |
+          if [[ ! -f data/coding-stats.json ]]; then
+            echo "No cache available to publish."
+            exit 0
+          fi
+          git add -- data/coding-stats.json
+          if git diff --cached --quiet; then
+            echo "Cache unchanged."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'chore: update coding statistics'
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Trigger Vercel deploy hook when configured
+        if: steps.cache.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        env:
+          VERCEL_DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        shell: bash
+        run: |
+          if [[ -z "$VERCEL_DEPLOY_HOOK_URL" ]]; then
+            echo "Using Vercel's Git integration."
+            exit 0
+          fi
+          if [[ ! -f data/coding-stats.json ]]; then
+            exit 0
+          fi
+          if ! curl --fail --silent --output /dev/null --max-time 30 --retry 2 \
+            --request POST "$VERCEL_DEPLOY_HOOK_URL"; then
+            echo "::error::Vercel deploy hook failed. Check the configured hook and rerun this workflow."
+            exit 1
+          fi
