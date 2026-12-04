@@ -348,6 +348,10 @@ h3 { font-size: 1.3rem; }
 .background-list { border-top: 1px solid var(--border); }
 .background-list article { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); gap: 8px 24px; border-bottom: 1px solid var(--border); padding-block: 22px; }
 .background-list h3 { margin-bottom: 7px; }
+#hackathon-experience :is(h2, h3),
+#achievements :is(h2, h3) { font-family: "Space Grotesk", Inter, system-ui, sans-serif; }
+#hackathon-experience article > h3 { margin-bottom: 0; }
+#hackathon-experience .experience-finalist .meta { color: var(--accent); }
 #experience {
   --practice-easy: #55d697;
   --practice-medium: #f5c658;
