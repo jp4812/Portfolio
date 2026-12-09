@@ -3,10 +3,10 @@
   "displayTimeZone": "Asia/Kolkata",
   "leetcodeCalendarTimeZone": "UTC",
   "freshness": {
-    "lastSuccessfulAt": "2026-12-08T18:16:21.018Z",
-    "lastCompleteAt": "2026-12-08T18:16:21.018Z",
-    "leetcodeLastSuccessfulAt": "2026-12-08T18:16:21.018Z",
-    "codeforcesLastSuccessfulAt": "2026-12-08T18:16:21.018Z"
+    "lastSuccessfulAt": "2026-12-09T03:47:42.349Z",
+    "lastCompleteAt": "2026-12-09T03:47:42.349Z",
+    "leetcodeLastSuccessfulAt": "2026-12-09T03:47:42.349Z",
+    "codeforcesLastSuccessfulAt": "2026-12-09T03:47:42.349Z"
   },
   "leetcode": {
     "solved": {
@@ -16,12 +16,11 @@
         "Medium": 209,
         "Hard": 28
       },
-      "lastSuccessfulAt": "2026-12-08T18:16:21.018Z"
+      "lastSuccessfulAt": "2026-12-09T03:47:42.349Z"
     },
     "calendars": {
       "2025": {
         "days": {
-          "2025-12-09": 4,
           "2025-12-10": 3,
           "2025-12-12": 10,
           "2025-12-22": 1,
@@ -32,9 +31,9 @@
           "2025-12-28": 1,
           "2025-12-31": 2
         },
-        "from": "2025-12-09",
+        "from": "2025-12-10",
         "through": "2025-12-31",
-        "lastSuccessfulAt": "2026-12-08T18:16:21.018Z"
+        "lastSuccessfulAt": "2026-12-09T03:47:42.349Z"
       },
       "2026": {
         "days": {
@@ -225,8 +224,8 @@
           "2026-12-04": 1
         },
         "from": "2026-01-01",
-        "through": "2026-12-08",
-        "lastSuccessfulAt": "2026-12-08T18:16:21.018Z"
+        "through": "2026-12-09",
+        "lastSuccessfulAt": "2026-12-09T03:47:42.349Z"
       }
     }
   },
@@ -235,11 +234,11 @@
       "rating": 884,
       "maxRating": 916,
       "rank": "newbie",
-      "lastSuccessfulAt": "2026-12-08T18:16:21.018Z"
+      "lastSuccessfulAt": "2026-12-09T03:47:42.349Z"
     },
     "history": {
       "total": 64,
-      "lastSuccessfulAt": "2026-12-08T18:16:21.018Z",
+      "lastSuccessfulAt": "2026-12-09T03:47:42.349Z",
       "calendar": {
         "days": {
           "2025-12-23": 2,
@@ -270,8 +269,8 @@
           "2026-09-17": 4,
           "2026-10-07": 4
         },
-        "from": "2025-12-09",
-        "through": "2026-12-08"
+        "from": "2025-12-10",
+        "through": "2026-12-09"
       }
     }
   }
