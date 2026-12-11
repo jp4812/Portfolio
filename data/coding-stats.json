@@ -3,10 +3,10 @@
   "displayTimeZone": "Asia/Kolkata",
   "leetcodeCalendarTimeZone": "UTC",
   "freshness": {
-    "lastSuccessfulAt": "2026-12-10T14:25:54.240Z",
-    "lastCompleteAt": "2026-12-10T14:25:54.240Z",
-    "leetcodeLastSuccessfulAt": "2026-12-10T14:25:54.240Z",
-    "codeforcesLastSuccessfulAt": "2026-12-10T14:25:54.240Z"
+    "lastSuccessfulAt": "2026-12-11T09:13:24.693Z",
+    "lastCompleteAt": "2026-12-11T09:13:24.693Z",
+    "leetcodeLastSuccessfulAt": "2026-12-11T09:13:24.693Z",
+    "codeforcesLastSuccessfulAt": "2026-12-11T09:13:24.693Z"
   },
   "leetcode": {
     "solved": {
@@ -16,7 +16,7 @@
         "Medium": 209,
         "Hard": 28
       },
-      "lastSuccessfulAt": "2026-12-10T14:25:54.240Z"
+      "lastSuccessfulAt": "2026-12-11T09:13:24.693Z"
     },
     "calendars": {
       "2025": {
@@ -30,9 +30,9 @@
           "2025-12-28": 1,
           "2025-12-31": 2
         },
-        "from": "2025-12-11",
+        "from": "2025-12-12",
         "through": "2025-12-31",
-        "lastSuccessfulAt": "2026-12-10T14:25:54.240Z"
+        "lastSuccessfulAt": "2026-12-11T09:13:24.693Z"
       },
       "2026": {
         "days": {
@@ -223,8 +223,8 @@
           "2026-12-04": 1
         },
         "from": "2026-01-01",
-        "through": "2026-12-10",
-        "lastSuccessfulAt": "2026-12-10T14:25:54.240Z"
+        "through": "2026-12-11",
+        "lastSuccessfulAt": "2026-12-11T09:13:24.693Z"
       }
     }
   },
@@ -233,11 +233,11 @@
       "rating": 884,
       "maxRating": 916,
       "rank": "newbie",
-      "lastSuccessfulAt": "2026-12-10T14:25:54.240Z"
+      "lastSuccessfulAt": "2026-12-11T09:13:24.693Z"
     },
     "history": {
       "total": 64,
-      "lastSuccessfulAt": "2026-12-10T14:25:54.240Z",
+      "lastSuccessfulAt": "2026-12-11T09:13:24.693Z",
       "calendar": {
         "days": {
           "2025-12-23": 2,
@@ -268,8 +268,8 @@
           "2026-09-17": 4,
           "2026-10-07": 4
         },
-        "from": "2025-12-11",
-        "through": "2026-12-10"
+        "from": "2025-12-12",
+        "through": "2026-12-11"
       }
     }
   }
