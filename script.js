@@ -2,7 +2,7 @@ import { setupCodingDashboard } from './coding-dashboard.js';
 
 function setupReveals() {
   if (!('IntersectionObserver' in window) ||
-      !window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+    !window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
 
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {

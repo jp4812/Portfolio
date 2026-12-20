@@ -1,14 +1,14 @@
 // React Bits LightTunnel, adapted for the portfolio's static page.
 // Sections only affect light intensity. The portrait sets the origin for the whole page.
 const scenes = {
-  hero:         { opacity: .74, brightness: 1.15 },
-  about:        { opacity: .21, brightness: .65 },
-  projects:     { opacity: .13, brightness: .52 },
-  skills:       { opacity: .23, brightness: .68 },
-  experience:   { opacity: .20, brightness: .64 },
+  hero: { opacity: .74, brightness: 1.15 },
+  about: { opacity: .21, brightness: .65 },
+  projects: { opacity: .13, brightness: .52 },
+  skills: { opacity: .23, brightness: .68 },
+  experience: { opacity: .20, brightness: .64 },
   achievements: { opacity: .18, brightness: .60 },
-  activity:     { opacity: .06, brightness: .38 },
-  contact:      { opacity: .30, brightness: .90 },
+  activity: { opacity: .06, brightness: .38 },
+  contact: { opacity: .30, brightness: .90 },
 };
 const pulseSpeed = .055;
 

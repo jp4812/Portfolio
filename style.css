@@ -11,7 +11,9 @@
   color: var(--text);
   background: var(--background);
   scroll-behavior: smooth;
-  scroll-padding-top: 104px;
+  --nav-top: 12px;
+  --nav-bar: 60px;
+  scroll-padding-top: calc(var(--nav-bar) + 2 * var(--nav-top));
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -55,29 +57,9 @@ a:hover { color: #a5b4fc; }
 ::selection { background: var(--accent); color: var(--background); }
 .mono, .tech, .hero-stats dd { font-family: var(--mono); }
 .skip-link { position: fixed; top: 8px; left: 8px; z-index: 3; padding: 12px; background: var(--text); color: var(--background); transform: translateY(-150%); }
-.skip-link:focus { transform: none; }
+.skip-link:focus { transform: none; z-index: 11; }
 
 .shell { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
-.site-header { position: sticky; top: 14px; z-index: 2; padding-top: 14px; }
-.nav-shell {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 24px;
-  width: min(1120px, calc(100% - 64px));
-  margin: auto;
-  padding: 6px 12px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: #131313f5;
-}
-.brand, nav a { display: inline-flex; min-height: 44px; align-items: center; }
-.brand { gap: 10px; padding-inline: 4px; font-weight: 650; white-space: nowrap; }
-.brand span { font: 500 12px/1 var(--mono); color: #a5b4fc; border: 1px solid #3a3b55; border-radius: 5px; padding: 7px; }
-nav { display: flex; gap: 4px; }
-nav a { gap: 6px; padding-inline: 12px; font-size: 14px; color: var(--muted); border-radius: 5px; }
-nav a:hover { background: var(--surface); }
-nav a:last-child { color: var(--text); }
 
 .hero {
   display: grid;
@@ -495,19 +477,11 @@ input::placeholder, textarea::placeholder { color: #a0a0a0; }
   .revealed:not(:focus-within) { animation: reveal .4s ease-out; }
 }
 @media (max-width: 850px) {
-  :root { scroll-padding-top: 190px; }
-  .nav-shell { flex-wrap: wrap; gap: 0; }
-  nav { width: 100%; flex-wrap: wrap; }
-  nav a { padding-inline: 8px; }
   .hero-stats div { flex-direction: column; }
 }
 @media (max-width: 650px) {
-  :root { scroll-padding-top: 168px; }
-  .shell, .nav-shell { width: calc(100% - 32px); }
-  .site-header { top: 8px; padding-top: 8px; }
-  .nav-shell { flex-wrap: wrap; gap: 0; padding: 3px 8px; }
-  nav { width: 100%; justify-content: space-between; gap: 0; border-top: 1px solid var(--border); }
-  nav a { padding-inline: 5px; font-size: .8rem; }
+  :root { --nav-top: 8px; }
+  .shell { width: calc(100% - 32px); }
   .hero { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-block: 48px 30px; }
   .portrait { grid-row: 1; width: 108px; padding: 4px; }
   .availability { margin-bottom: 14px; }
