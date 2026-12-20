@@ -552,7 +552,8 @@ input::placeholder, textarea::placeholder { color: #a0a0a0; }
 .gallery-expand {
   position: absolute;
   bottom: calc(50% - var(--card-height, 0px) / 2 + 12px);
-  right: calc(50% - var(--card-width, 0px) / 2 + 12px);
+  /* The gallery defers measuring cards while it is above the viewport. */
+  right: max(0px, 50% - var(--card-width, 0px) / 2 + 12px);
   pointer-events: none;
   padding: 7px;
   border-radius: 6px;
@@ -627,6 +628,8 @@ input::placeholder, textarea::placeholder { color: #a0a0a0; }
 .gallery-ready .project-timeline-list {
   grid-template-columns: minmax(0, 1fr);
   gap: 0;
+}
+.gallery-ready .project-timeline {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 10px;

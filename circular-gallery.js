@@ -360,6 +360,108 @@ function circularGallery(stage, items, { onActiveChange, onOpen, onFailure }) {
   };
 }
 
+function architectureButton(article) {
+  let actions = article.querySelector('.project-actions');
+  if (!actions) {
+    actions = document.createElement('div');
+    actions.className = 'project-actions';
+    article.append(actions);
+  }
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'text-link architecture-toggle';
+  button.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">
+    <rect x="9" y="3" width="6" height="5" rx="1"/><path d="M12 8v4m-7 4v-4h14v4"/>
+    <rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/>
+  </svg><b>View Architecture</b>`;
+  actions.append(button);
+  return button;
+}
+
+// The carousel shares a panel outside its overlapping rows. The fallback
+// timeline uses the same disclosure independently inside each project.
+function architecturePanel(parent, items) {
+  const panel = document.createElement('div');
+  panel.className = 'architecture-panel';
+  panel.id = 'architecture-' + (parent.id || items[0].architecture);
+  panel.inert = true;
+  const clip = document.createElement('div');
+  panel.append(clip);
+  parent.append(panel);
+  let active = items[0], rendered, viewer;
+  let request = 0;
+
+  async function load() {
+    const id = ++request;
+    if (rendered === active) {
+      panel.removeAttribute('aria-busy');
+      panel.inert = false;
+      return;
+    }
+    panel.setAttribute('aria-busy', 'true');
+    panel.inert = true;
+    try {
+      const [{ ArchitectureViewer }, { default: diagram }] = await Promise.all([
+        import('./architecture-viewer.js'),
+        import(`./data/architecture/${active.architecture}.js`),
+      ]);
+      if (id !== request) return;
+      viewer?.destroy();
+      viewer = new ArchitectureViewer(clip, active.title, diagram);
+      rendered = active;
+    } catch (error) {
+      if (id !== request) return;
+      viewer?.destroy();
+      rendered = null;
+      const message = document.createElement('p');
+      message.setAttribute('role', 'alert');
+      message.textContent = 'Could not load the diagram. Reload the page to try again.';
+      clip.replaceChildren(message);
+      console.error(error);
+    }
+    panel.removeAttribute('aria-busy');
+    panel.inert = false;
+  }
+
+  function toggle() {
+    const open = panel.toggleAttribute('data-open');
+    for (const { toggleButton } of items) {
+      toggleButton.setAttribute('aria-expanded', String(open));
+      toggleButton.querySelector('b').textContent = open ? 'Hide Architecture' : 'View Architecture';
+    }
+    if (open) {
+      load();
+      // Reveal the panel when the visitor opened it near the bottom edge.
+      if (panel.getBoundingClientRect().top > innerHeight - 160) {
+        active.toggleButton.scrollIntoView({ block: 'start' });
+      }
+    } else {
+      ++request;
+      panel.inert = true;
+      panel.removeAttribute('aria-busy');
+    }
+  }
+
+  for (const { toggleButton } of items) {
+    toggleButton.setAttribute('aria-controls', panel.id);
+    toggleButton.setAttribute('aria-expanded', 'false');
+    toggleButton.addEventListener('click', toggle);
+  }
+  return {
+    select(item) {
+      if (item === active) return;
+      active = item;
+      if (panel.hasAttribute('data-open')) load();
+    },
+    destroy() {
+      if (panel.hasAttribute('data-open')) toggle();
+      for (const { toggleButton } of items) toggleButton.removeEventListener('click', toggle);
+      viewer?.destroy();
+      panel.remove();
+    },
+  };
+}
+
 function setupProjects() {
   const section = document.querySelector('#timeline');
   const timeline = section.querySelector('.project-timeline');
@@ -382,7 +484,11 @@ function setupProjects() {
     dot.setAttribute('aria-label', 'Show ' + title);
     dot.setAttribute('aria-controls', timeline.id);
     dots.append(dot);
-    return { article, title, image, row, dot };
+    return {
+      article, title, image, row, dot,
+      architecture: article.dataset.architecture,
+      toggleButton: architectureButton(article),
+    };
   });
 
   const number = n => String(n).padStart(2, '0');
@@ -396,6 +502,7 @@ function setupProjects() {
       else dot.removeAttribute('aria-current');
     });
     const title = items[index].title;
+    architecture.select(items[index]);
     current.textContent = number(index + 1);
     status.textContent = title + ', ' + (index + 1) + ' of ' + items.length;
     canvas.setAttribute('aria-label', 'Expand ' + title + ' screenshot');
@@ -410,19 +517,24 @@ function setupProjects() {
     dialog.scrollTop = 0;
   }
 
-  let engine;
+  let engine, architecture;
   function fallback() {
     engine?.dispose();
+    architecture?.destroy();
     if (dialog.open) dialog.close();
     gallery.hidden = true;
     section.classList.remove('gallery-ready');
-    for (const item of items) item.row.inert = false;
+    for (const item of items) {
+      item.row.inert = false;
+      architecturePanel(item.article, [item]);
+    }
     setupTimeline(timeline);
   }
 
   if (!window.ResizeObserver || !window.IntersectionObserver || !dialog.showModal) return fallback();
   engine = circularGallery(stage, items, { onActiveChange, onOpen, onFailure: fallback });
   if (!engine) return fallback();
+  architecture = architecturePanel(timeline, items);
 
   gallery.querySelectorAll('[data-step]').forEach(button => {
     button.addEventListener('click', () => engine.step(Number(button.dataset.step)));
