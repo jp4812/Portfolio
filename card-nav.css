@@ -72,15 +72,19 @@
 .card-nav__menu[aria-expanded="true"] .card-nav__words span:first-child { transform: translateY(-110%); }
 .card-nav__menu[aria-expanded="true"] .card-nav__words span + span { transform: none; }
 
-.card-nav .brand { gap: 10px; padding-inline: 4px; font-size: 16px; font-weight: 650; }
-.card-nav .brand span {
-  font: 500 12px/1 var(--mono);
-  color: #a5b4fc;
-  border: 1px solid #3a3b55;
-  border-radius: 5px;
-  padding: 7px;
+.card-nav .brand {
+  gap: .3em;
+  padding-inline: 4px;
+  font: 500 16px/1.4 var(--mono);
 }
-.card-nav .brand[aria-current] span { border-color: var(--accent); }
+.brand-cursor { color: var(--accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .brand-cursor { animation: cursor-blink 800ms ease-in-out infinite; }
+}
+@keyframes cursor-blink {
+  0%, 15%, 100% { opacity: 1; }
+  50%, 65% { opacity: 0; }
+}
 .card-nav__cta {
   justify-self: end;
   gap: 8px;
@@ -154,8 +158,7 @@
   .card-nav__card a { min-height: 44px; }
 }
 @container (max-width: 390px) {
-  .card-nav .brand { font-size: 14px; gap: 6px; }
-  .card-nav .brand span { padding: 6px; }
+  .card-nav .brand { font-size: clamp(11px, 4.5cqi, 14px); padding-inline: 2px; }
   .card-nav__menu, .card-nav__cta { padding-inline: 8px; font-size: 13px; }
   .card-nav__menu { gap: 6px; }
 }
@@ -166,6 +169,4 @@
 @container (max-width: 280px) {
   .card-nav__menu { width: 44px; }
   .card-nav__words { display: none; }
-  .card-nav .brand { font-size: 13px; gap: 4px; }
-  .card-nav .brand span { padding: 4px; }
 }
