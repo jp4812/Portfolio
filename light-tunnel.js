@@ -1,5 +1,5 @@
 // React Bits LightTunnel, adapted for the portfolio's static page.
-// Sections only affect light intensity. The portrait sets the origin for the whole page.
+// Sections only affect light intensity. The stationary card wrapper sets the page-wide origin.
 const scenes = {
   hero: { opacity: .74, brightness: 1.15 },
   about: { opacity: .21, brightness: .65 },
@@ -280,19 +280,21 @@ function runTunnel(layer, gl, program, layout) {
 }
 
 function setupLightTunnel(layer) {
-  const portrait = document.querySelector('.hero .portrait img');
-  if (!layer || !portrait) return;
+  const card = document.querySelector('.hero .profile-card');
+  if (!layer || !card) return;
   const canvas = layer.querySelector('canvas');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let renderer;
   let layout;
 
   function measure() {
-    const photo = portrait.getBoundingClientRect();
+    const rect = card.getBoundingClientRect();
     // Undo the viewport's scroll offset, including on a deep link or a mid-page resize.
-    const x = photo.left + window.scrollX + photo.width / 2;
-    const y = photo.top + window.scrollY + photo.height / 2;
-    layout = { width: layer.clientWidth, height: layer.clientHeight, x, y };
+    const x = rect.left + window.scrollX + rect.width / 2;
+    const y = rect.top + window.scrollY + rect.height / 2;
+    const width = layer.clientWidth, height = layer.clientHeight;
+    if (layout && width === layout.width && height === layout.height && x === layout.x && y === layout.y) return;
+    layout = { width, height, x, y };
     layer.style.setProperty('--tunnel-x', x + 'px');
     layer.style.setProperty('--tunnel-y', y + 'px');
     renderer?.resize(layout);
@@ -315,10 +317,10 @@ function setupLightTunnel(layer) {
     if (program) renderer = runTunnel(layer, gl, program, layout);
   }
 
-  // A wrapped navigation row or newly loaded font can move the photo without a window resize.
+  // Layout changes can shift the wrapper. Tilt and parallax only transform its descendants.
   if ('ResizeObserver' in window) {
     const observer = new ResizeObserver(measure);
-    for (const element of [layer, document.querySelector('.site-header'), portrait.closest('.hero'), portrait]) {
+    for (const element of [layer, document.querySelector('.site-header'), card.closest('.hero'), card]) {
       observer.observe(element);
     }
   } else {

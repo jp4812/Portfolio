@@ -102,8 +102,6 @@ h1 span { display: block; color: var(--muted); font-size: .66em; letter-spacing:
 .socials, .tech { padding: 0; margin: 0; list-style: none; }
 .socials { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 12px; color: var(--muted); font-size: .875rem; }
 .socials a { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; }
-.portrait { padding: 8px; border: 1px solid var(--border); background: var(--surface); border-radius: 10px; }
-.portrait img { width: 100%; height: auto; aspect-ratio: 1 / 1.05; object-fit: cover; object-position: center 40%; filter: saturate(.55); border-radius: 4px; }
 .hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--border); }
 .hero-stats div { display: flex; align-items: baseline; gap: 12px 20px; padding: 19px 26px; }
 .hero-stats div:not(:last-child) { border-right: 1px solid var(--border); }
@@ -483,7 +481,6 @@ input::placeholder, textarea::placeholder { color: #a0a0a0; }
   :root { --nav-top: 8px; }
   .shell { width: calc(100% - 32px); }
   .hero { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-block: 48px 30px; }
-  .portrait { grid-row: 1; width: 108px; padding: 4px; }
   .availability { margin-bottom: 14px; }
   .hero-stats div { flex-direction: column; gap: 5px; padding: 14px 12px; }
   .contact { grid-template-columns: minmax(0, 1fr); }

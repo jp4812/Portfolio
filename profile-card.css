@@ -1,0 +1,211 @@
+/* React Bits ProfileCard. Keep the grid item stationary for LightTunnel. */
+.profile-card {
+  --pc-frame: rgb(34 32 47 / 70%);
+  --pc-frame-edge: #a5b4fc38;
+  --pc-frame-highlight: #ffffff24;
+  --pc-frame-shadow: 0 22px 44px -20px #000c, 0 6px 16px -8px #0008;
+  --pc-tile: linear-gradient(180deg, #3a3644, #27242f);
+  --pc-tile-shadow: 0 4px 10px -4px #000a;
+  --pc-ink: var(--text);
+  --pc-muted: var(--muted);
+  --pc-shade: #0006;
+  --pc-radius: 16px;
+  --pc-holo: 0;
+  --pc-glare: 0;
+  --pc-parallax: 0px;
+  --pc-pointer-x: 50%;
+  --pc-pointer-y: 50%;
+  --pc-band-x: 50%;
+  --pc-band-y: 50%;
+  --pc-rotate-x: 0deg;
+  --pc-rotate-y: 0deg;
+  --pc-shift-x: 0px;
+  --pc-shift-y: 0px;
+  --pc-tilt: 0;
+  --pc-active: 0;
+  position: relative;
+  min-width: 0;
+  width: 100%;
+  perspective: 1000px;
+  container-type: inline-size;
+}
+
+:is([data-theme="light"], .light) .profile-card {
+  --pc-frame: rgb(240 240 248 / 82%);
+  --pc-frame-edge: #18181b26;
+  --pc-frame-highlight: #fffffff2;
+  --pc-frame-shadow: 0 22px 44px -22px #18181b4d, 0 6px 16px -10px #18181b29;
+  --pc-tile: linear-gradient(180deg, #fff, #f6f6f8);
+  --pc-tile-shadow: 0 4px 10px -5px #18181b40;
+  --pc-ink: #27272a;
+  --pc-muted: #52525b;
+  --pc-shade: #18181b24;
+}
+
+.profile-card__body {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding: 10px;
+  border-radius: calc(var(--pc-radius) + 10px);
+  background: var(--pc-frame);
+  box-shadow: inset 0 0 0 1px var(--pc-frame-edge), inset 0 1px var(--pc-frame-highlight),
+              var(--pc-frame-shadow);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  backdrop-filter: blur(20px) saturate(1.6);
+  color: var(--pc-ink);
+  transform: rotateX(var(--pc-rotate-x)) rotateY(var(--pc-rotate-y));
+}
+
+.profile-card__tile {
+  grid-area: 1 / 1;
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--pc-radius);
+  background: var(--pc-tile);
+  box-shadow: var(--pc-tile-shadow);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.profile-card__photo {
+  position: absolute;
+  inset: calc(-1 * var(--pc-parallax));
+  max-width: none;
+  width: calc(100% + 2 * var(--pc-parallax));
+  height: calc(100% + 2 * var(--pc-parallax));
+  object-fit: cover;
+  object-position: center 40%;
+  filter: saturate(.78);
+  transform: translate3d(var(--pc-shift-x), var(--pc-shift-y), 0);
+  pointer-events: none;
+}
+
+.profile-card__sheen,
+.profile-card__holo,
+.profile-card__tile::after,
+.profile-card__glare,
+.profile-card__shade {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.profile-card__sheen {
+  background: radial-gradient(circle at var(--pc-pointer-x) var(--pc-pointer-y), #ffffff29, transparent 55%);
+  opacity: calc(var(--pc-holo) * var(--pc-active));
+}
+
+/* The portrait is opaque. Put the foil above it and fade it out over the face. */
+.profile-card__holo {
+  background-image:
+    repeating-linear-gradient(0deg, #a5b4fc 5%, #c4b5fd 10%, var(--accent) 15%, #93c5fd 20%, #a5b4fc 25%),
+    repeating-linear-gradient(-45deg, #0e152e 0%, #8394ac 3.8%, #b7c7e8 4.5%, #8394ac 5.2%, #0e152e 10% 12%);
+  background-position: 0 var(--pc-band-y), var(--pc-band-x) var(--pc-band-y);
+  background-size: 500% 500%, 300% 300%;
+  background-blend-mode: color;
+  mix-blend-mode: screen;
+  mask-image: radial-gradient(ellipse at 50% 38%, transparent 24%, #0009 63%, #000);
+  opacity: calc(var(--pc-holo) * (.22 + .56 * var(--pc-active)));
+}
+
+.profile-card__tile::after {
+  content: "";
+  background: linear-gradient(to top, #090912e6, #090912a8 23%, #09091224 40%, transparent 52%);
+  box-shadow: inset 0 0 0 1px #ffffff12, inset 0 1px #ffffff1f;
+}
+
+.profile-card__info {
+  grid-area: 1 / 1;
+  position: relative;
+  align-self: end;
+  padding: 5cqw;
+  color: #fff;
+  line-height: 1.25;
+}
+.profile-card__name { font-size: clamp(18px, 7cqw, 21px); font-weight: 600; letter-spacing: -.02em; }
+.profile-card__title {
+  margin-top: 4px;
+  font-size: clamp(13px, 4.5cqw, 14px);
+  line-height: 1.4;
+  color: #ffffffde;
+  text-wrap: balance;
+}
+
+.profile-card__footer:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 3cqw 4px;
+}
+.profile-card__meta { min-width: 0; line-height: 1.25; }
+.profile-card__handle { display: block; font-size: 14px; font-weight: 600; }
+.profile-card__status:not(:empty) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 3px;
+  color: var(--pc-muted);
+  font-size: 12.5px;
+}
+.profile-card__status:not(:empty)::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--pc-status);
+}
+
+.profile-card__contact:not([href]) { display: none; }
+.profile-card__contact {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding: 0 clamp(9px, 4cqw, 14px);
+  min-height: 40px;
+  border-radius: calc(var(--pc-radius) * .75);
+  background: var(--accent);
+  box-shadow: inset 0 1px #ffffff40, var(--pc-tile-shadow);
+  color: #0d0d0d;
+  font-size: 13px;
+  font-weight: 600;
+}
+.profile-card__contact:hover { background: #a5b4fc; color: #0d0d0d; }
+.profile-card__contact:active { filter: brightness(.9); }
+.profile-card__contact:focus-visible { outline-color: var(--pc-ink); outline-offset: 2px; }
+
+.profile-card__glare {
+  background: radial-gradient(circle at var(--pc-pointer-x) var(--pc-pointer-y), #fffc, #ffffff5c 20%, transparent 60%);
+  mix-blend-mode: overlay;
+  opacity: calc(var(--pc-glare) * var(--pc-active));
+}
+.profile-card__shade {
+  background: radial-gradient(circle at var(--pc-pointer-x) var(--pc-pointer-y), transparent 30%, var(--pc-shade));
+  opacity: calc(var(--pc-glare) * var(--pc-tilt));
+}
+
+/* Use the original top row on phones and keep the text alongside the portrait. */
+@media (max-width: 650px) {
+  .profile-card { grid-row: 1; max-width: 410px; }
+  .profile-card__body {
+    grid-template-columns: 31% minmax(0, 1fr);
+    gap: 8px 4cqw;
+    padding: 8px 12px 8px 8px;
+  }
+  .profile-card__tile { grid-row: span 2; aspect-ratio: auto; min-height: 112px; }
+  .profile-card__tile::after { background: none; }
+  .profile-card__info { grid-area: 1 / 2; padding: 4px 0 0; color: var(--pc-ink); }
+  .profile-card__title { margin-top: 2px; font-size: 13px; color: var(--pc-muted); }
+  .profile-card__footer:not([hidden]) { align-self: start; flex-wrap: wrap; padding: 0 0 4px; }
+  .profile-card__contact { min-height: 44px; padding: 0 10px; }
+  .profile-card__handle { font-size: 13px; }
+  @container (max-width: 270px) {
+    .profile-card__handle, .profile-card__contact { font-size: 12px; }
+    .profile-card__contact { padding: 0 6px; }
+  }
+}

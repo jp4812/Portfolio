@@ -22,8 +22,10 @@
     crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="card-nav.css">
+  <link rel="stylesheet" href="profile-card.css">
   <script defer src="card-nav.js"></script>
   <script type="module" src="script.js"></script>
+  <script type="module" src="profile-card.js"></script>
   <script type="module" src="light-tunnel.js"></script>
 </head>
 
@@ -94,7 +96,35 @@
           <li><a href="mailto:jemilpatel4812@gmail.com">Email <span aria-hidden="true">↗</span></a></li>
         </ul>
       </div>
-      <figure class="portrait"><img src="jemil.jpeg" width="696" height="908" alt="Portrait of Jemil Patel"></figure>
+      <div class="profile-card">
+        <div class="profile-card__body">
+          <div class="profile-card__tile">
+            <img class="profile-card__photo" src="jemil.jpeg" width="1254" height="1254" alt="Portrait of Jemil Patel"
+              draggable="false">
+            <span class="profile-card__holo" aria-hidden="true"></span>
+            <span class="profile-card__sheen" aria-hidden="true"></span>
+          </div>
+          <div class="profile-card__info">
+            <strong class="profile-card__name">Jemil Patel</strong>
+            <p class="profile-card__title">Computer Science Undergraduate</p>
+          </div>
+          <div class="profile-card__footer" hidden>
+            <div class="profile-card__meta">
+              <span class="profile-card__handle"></span>
+              <span class="profile-card__status"></span>
+            </div>
+            <a class="profile-card__contact" target="_blank" rel="noopener noreferrer"
+              aria-label="Contact Jemil Patel on LinkedIn (opens in a new tab)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M2 0h20a2 2 0 0 1 2 2v20a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2ZM5.4 3a2.1 2.1 0 1 0 0 4.2A2.1 2.1 0 0 0 5.4 3ZM3.6 9v11.4h3.6V9Zm5.8 0v11.4H13v-5.7c0-1.6.3-2.9 2.1-2.9s1.9 1.6 1.9 3v5.6h3.6v-6.3c0-3.1-.7-5.4-4.3-5.4-1.7 0-2.9.9-3.4 1.8V9Z" />
+              </svg>
+              Contact
+            </a>
+          </div>
+          <span class="profile-card__glare" aria-hidden="true"></span>
+          <span class="profile-card__shade" aria-hidden="true"></span>
+        </div>
+      </div>
     </section>
 
     <dl class="hero-stats" data-tunnel="about">
