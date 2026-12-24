@@ -18,7 +18,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; line-height: 1.6; isolation: isolate; }
-.light-tunnel {
+.letter-glitch {
   position: fixed;
   inset: 0;
   width: 100%;
@@ -27,25 +27,7 @@ body { margin: 0; line-height: 1.6; isolation: isolate; }
   overflow: hidden;
   pointer-events: none;
 }
-.light-tunnel canvas { display: block; width: 100%; height: 100%; }
-.light-tunnel:not(.is-ready) {
-  background: radial-gradient(ellipse at var(--tunnel-x, 68%) var(--tunnel-y, 36%), #818cf815, transparent 65%);
-}
-.light-tunnel:not(.is-ready) canvas { visibility: hidden; }
-@media (prefers-reduced-motion: reduce) {
-  .light-tunnel canvas { display: none; }
-}
-body::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 690px;
-  z-index: -1;
-  background-image: linear-gradient(#ffffff07 1px, transparent 1px), linear-gradient(90deg, #ffffff07 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: linear-gradient(#000, transparent);
-  pointer-events: none;
-}
+.letter-glitch canvas { display: block; width: 100%; height: 100%; }
 img { display: block; max-width: 100%; }
 h1, h2, h3, p, figure, dl, dd { margin: 0; }
 h1, h2, h3 { line-height: 1.08; letter-spacing: -.045em; font-weight: 650; }

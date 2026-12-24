@@ -27,11 +27,11 @@
   <script defer src="card-nav.js"></script>
   <script type="module" src="script.js"></script>
   <script type="module" src="profile-card.js"></script>
-  <script type="module" src="light-tunnel.js"></script>
+  <script type="module" src="letter-glitch.js"></script>
 </head>
 
 <body id="top">
-  <div class="light-tunnel" aria-hidden="true">
+  <div class="letter-glitch" aria-hidden="true">
     <canvas></canvas>
   </div>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -78,7 +78,7 @@
   </header>
 
   <main class="shell" id="main" tabindex="-1">
-    <section class="hero" id="home" data-tunnel="hero" aria-labelledby="hero-title">
+    <section class="hero" id="home" aria-labelledby="hero-title">
       <div>
 
         <h1 id="hero-title">Jemil Patel<span>Software Engineer</span></h1>
@@ -130,7 +130,7 @@
       </div>
     </section>
 
-    <dl class="hero-stats" data-tunnel="about">
+    <dl class="hero-stats">
       <div>
         <dt>CGPA through the fourth semester</dt>
         <dd>8.81</dd>
@@ -145,7 +145,7 @@
       </div>
     </dl>
 
-    <section class="section" id="timeline" data-tunnel="projects" aria-labelledby="projects-title">
+    <section class="section" id="timeline" aria-labelledby="projects-title">
       <h2 id="projects-title">Selected projects</h2>
       <div class="project-gallery" role="region" aria-roledescription="carousel" aria-label="Project screenshots"
         hidden>
@@ -349,7 +349,7 @@
       <script type="module" src="circular-gallery.js"></script>
     </section>
 
-    <section class="section" id="skills" data-tunnel="skills" aria-labelledby="skills-title">
+    <section class="section" id="skills" aria-labelledby="skills-title">
       <h2 id="skills-title">Technical skills</h2>
       <div class="skills-marquee">
         <div class="skills-row" tabindex="0" role="group" aria-label="Skills row 1 of 2">
@@ -483,7 +483,7 @@
       </div>
     </section>
 
-    <section class="section" id="education" data-tunnel="about" aria-labelledby="education-title">
+    <section class="section" id="education" aria-labelledby="education-title">
       <h2 id="education-title">Education</h2>
       <div class="background-list" id="background" data-reveal>
         <article>
@@ -497,7 +497,7 @@
       </div>
     </section>
 
-    <section class="section" id="hackathon-experience" data-tunnel="experience" aria-labelledby="experience-title">
+    <section class="section" id="hackathon-experience" aria-labelledby="experience-title">
       <h2 id="experience-title">Experience</h2>
       <div class="background-list" data-reveal>
         <article class="experience-finalist">
@@ -515,7 +515,7 @@
       </div>
     </section>
 
-    <section class="section" id="achievements" data-tunnel="achievements" aria-labelledby="achievements-title">
+    <section class="section" id="achievements" aria-labelledby="achievements-title">
       <h2 id="achievements-title">Achievements</h2>
       <div class="background-list" data-reveal>
         <article>
@@ -535,7 +535,7 @@
       </div>
     </section>
 
-    <section class="section" id="experience" data-tunnel="activity" aria-labelledby="practice-title">
+    <section class="section" id="experience" aria-labelledby="practice-title">
       <h2 id="practice-title">Problem Solving</h2>
       <div class="practice-summary">
         <strong id="total-solved-count" class="mono" data-placeholder>—</strong>
@@ -639,7 +639,7 @@
       </noscript>
     </section>
 
-    <section class="section contact" id="contact" data-tunnel="contact" aria-labelledby="contact-title">
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
       <div>
         <h2 id="contact-title">Get in touch</h2>
         <p>Let's build something amazing together. Reach out for collaborations.</p>
