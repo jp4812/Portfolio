@@ -2,7 +2,7 @@
 const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$&*()-_+=/[]{};:<>.,0123456789';
 const fontSize = 14;
 const density = 0.7;
-const baseOpacity = 0.08;
+const baseOpacity = 0.15;
 const glitchAmount = 0.3;
 const speed = 0.6;
 const flow = 0.3;
@@ -58,7 +58,7 @@ void main() {
     rest = mix(rest, uOpacity * 2.0 * step(0.004, state.g), f * f * uPointer.z);
     vec3 tint = uColors[int(state.a * 255.0 + 0.5)];
     // Limit peak contrast behind foreground text.
-    color = mix(mix(uBackground, uBase, rest), tint, state.b * 0.18);
+    color = mix(mix(uBackground, uBase, rest), tint, state.b * 0.30);
   }
   outColor = vec4(mix(uBackground, color, coverage), 1.0);
 }`;
