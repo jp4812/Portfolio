@@ -3,10 +3,10 @@
   "displayTimeZone": "Asia/Kolkata",
   "leetcodeCalendarTimeZone": "UTC",
   "freshness": {
-    "lastSuccessfulAt": "2026-12-30T23:36:02.158Z",
-    "lastCompleteAt": "2026-12-30T23:36:02.158Z",
-    "leetcodeLastSuccessfulAt": "2026-12-30T23:36:02.158Z",
-    "codeforcesLastSuccessfulAt": "2026-12-30T23:36:02.158Z"
+    "lastSuccessfulAt": "2026-12-31T06:12:51.623Z",
+    "lastCompleteAt": "2026-12-31T06:12:51.623Z",
+    "leetcodeLastSuccessfulAt": "2026-12-31T06:12:51.623Z",
+    "codeforcesLastSuccessfulAt": "2026-12-31T06:12:51.623Z"
   },
   "leetcode": {
     "solved": {
@@ -16,7 +16,7 @@
         "Medium": 209,
         "Hard": 28
       },
-      "lastSuccessfulAt": "2026-12-30T23:36:02.158Z"
+      "lastSuccessfulAt": "2026-12-31T06:12:51.623Z"
     },
     "calendars": {
       "2026": {
@@ -209,8 +209,8 @@
           "2026-12-24": 1
         },
         "from": "2026-01-01",
-        "through": "2026-12-30",
-        "lastSuccessfulAt": "2026-12-30T23:36:02.158Z"
+        "through": "2026-12-31",
+        "lastSuccessfulAt": "2026-12-31T06:12:51.623Z"
       }
     }
   },
@@ -219,11 +219,11 @@
       "rating": 884,
       "maxRating": 916,
       "rank": "newbie",
-      "lastSuccessfulAt": "2026-12-30T23:36:02.158Z"
+      "lastSuccessfulAt": "2026-12-31T06:12:51.623Z"
     },
     "history": {
       "total": 64,
-      "lastSuccessfulAt": "2026-12-30T23:36:02.158Z",
+      "lastSuccessfulAt": "2026-12-31T06:12:51.623Z",
       "calendar": {
         "days": {
           "2026-01-03": 1,
